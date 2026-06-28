@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator Techpaathshala</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7f8fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    header {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    .quote-box {
+      background: #f1f1f1;
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #quote {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    #author {
+      display: block;
+      margin-top: 10px;
+      color: #666;
+      font-style: italic;
+    }
+
+    button {
+      background-color: #f7c600;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background-color: #e0b000;
+    }
+
+    .add-quote {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .add-quote input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    h2 {
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Let’s Start Generating Quotes</h2>
+  </header>
+
+  <main class="container">
+    <div class="quote-box">
+      <p id="quote">“Stay hungry, stay foolish.”</p>
+      <span id="author">- Steve Jobs</span>
+    </div>
+
+    <button id="generateBtn">Generate Quote</button>
+
+    <div class="add-quote">
+      <input type="text" id="newQuote" placeholder="New Quote">
+      <input type="text" id="newAuthor" placeholder="Name">
+      <button id="addBtn">Add Quote</button>
+    </div>
+  </main>
+
+  <script>
+    const quoteDisplay = document.getElementById("quote");
+    const authorDisplay = document.getElementById("author");
+    const generateBtn = document.getElementById("generateBtn");
+    const addBtn = document.getElementById("addBtn");
+    const newQuoteInput = document.getElementById("newQuote");
+    const newAuthorInput = document.getElementById("newAuthor");
+
+    let quotes = [
+      { text: "Stay hungry, stay foolish.", author: "Steve Jobs" },
+      { text: "The best way to predict the future is to create it.", author: "Peter Drucker" },
+      { text: "Success is not final, failure is not fatal: It is the courage to continue that counts.", author: "Winston Churchill" },
+      { text: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt" },
+      { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" }
+    ];
+
+    generateBtn.addEventListener("click", () => {
+      const random = Math.floor(Math.random() * quotes.length);
+      quoteDisplay.textContent = “${quotes[random].text}”;
+      authorDisplay.textContent = - ${quotes[random].author};
+    });
+
+    addBtn.addEventListener("click", () => {
+      const newText = newQuoteInput.value.trim();
+      const newAuthor = newAuthorInput.value.trim();
+
+      if (newText && newAuthor) {
+        quotes.push({ text: newText, author: newAuthor });
+        alert("✅ New quote added!");
+        newQuoteInput.value = "";
+        newAuthorInput.value = "";
+      } else {
+        alert("⚠ Please enter both quote and author name!");
+      }
+    });
+  </script>
+</body>
+</html>
